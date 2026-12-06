@@ -1,15 +1,16 @@
 import BasicCalculatorModel from '../BasicCalculator';
 import CalculationReportModel from '../CalculationReport';
 import SkillCalculatorModel from '../SkillCalculator';
+import SubProfessionResolverModel from '../SubProfessionResolver';
 
 const calculatorData = {
   characterJsonData: require('../../../public/json/character_table.json'),
   professionJsonData: require('../../../public/json/profession.json'),
-  subProfessionIdJsonData: require('../../../public/json/subProfessionId.json'),
   uniequipJsonData: require('../../../public/json/uniequip_table.json'),
   battleEquipJsonData: require('../../../public/json/battle_equip_table.json'),
   skillJsonData: require('../../../public/json/skill_table.json'),
 };
+calculatorData.subProfessionIdJsonData = SubProfessionResolverModel.buildIndex(calculatorData.uniequipJsonData);
 const enemyData = {
   enemyDef: 500,
   enemyRes: 30,

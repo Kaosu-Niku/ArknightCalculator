@@ -112,7 +112,7 @@ describe('skill total formula', () => {
       value: key => key === 'atk_scale' ? 0.1 : undefined,
     };
 
-    expect(getConditionalModuleTrait('回環射手', 'atk_scale', blackboard)).toBe(1.1);
+    expect(getConditionalModuleTrait('迴環射手', 'atk_scale', blackboard)).toBe(1.1);
     expect(getConditionalModuleTrait('本源術師', 'damage_scale', blackboard)).toBe(1.1);
     expect(getStaticModuleTrait('馭法鐵衛', 'other2_attack_scale', artsProtectorBlackboard)).toBe(0.1);
     expect(getStaticModuleTrait('馭法鐵衛', 'other2_attack_type', blackboard)).toBe('法術');

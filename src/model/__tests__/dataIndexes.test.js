@@ -4,8 +4,27 @@ import TalentEffectRulesModel from '../talentEffectRules';
 import TalentsCalculatorModel from '../TalentsCalculator';
 import TalentsCustomCalculatorModel from '../TalentsCustomCalculator';
 import UniequipDataIndexModel from '../UniequipDataIndex';
+import CalculatorDataBuilderModel from '../CalculatorDataBuilder';
 
 describe('data indexes', () => {
+  test('data loading builds branch metadata locally without fetching the removed manual table', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn(async url => ({
+      json: async () => url.endsWith('/uniequip_table.json')
+        ? { subProfDict: { future_branch: { subProfessionName: '新分支' } } }
+        : {},
+    }));
+    try {
+      const data = await CalculatorDataBuilderModel.loadCalculatorJson('/calculator');
+      expect(global.fetch).toHaveBeenCalledTimes(5);
+      expect(global.fetch.mock.calls.some(([url]) => url.endsWith('/subProfessionId.json'))).toBe(false);
+      expect(data.subProfessionIdJsonData.future_branch)
+        .toEqual({ chineseName: '新分支', attackType: '物理' });
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
+
   test('skill blackboard keeps the first entry and an explicit zero', () => {
     const firstEntry = { key: 'atk_scale', value: 0 };
     const skillData = {

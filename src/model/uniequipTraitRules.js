@@ -13,11 +13,11 @@ const baseSubProfessionTraits = {
     '散射手': 1.5,
   },
   other2_attack_scale: {
-    '御械術師': 1.1,
+    '馭械術師': 1.1,
     '投擲手': 0.5,
   },
   other2_attack_type: {
-    '御械術師': '法術',
+    '馭械術師': '法術',
     '投擲手': '物理',
   },
 };
@@ -44,13 +44,13 @@ const staticModuleTraits = {
     '要塞': { key: 'attack_speed', fallback: 0 },
   },
   other2_attack_scale: {
-    '御械術師': { key: 'max_atk_scale', fallback: 1.1 },
+    '馭械術師': { key: 'max_atk_scale', fallback: 1.1 },
     '投擲手': { key: 'attack@append_atk_scale', fallback: 0.5 },
     '領主': { key: 'atk_scale_m', fallback: 0 },
     '馭法鐵衛': { key: 'atk_scale', fallback: 0 },
   },
   other2_attack_type: {
-    '御械術師': '法術',
+    '馭械術師': '法術',
     '投擲手': '物理',
     '領主': '法術',
     '馭法鐵衛': '法術',
@@ -79,7 +79,7 @@ const conditionalModuleTraits = {
     '塑靈術師': { key: 'atk_scale', fallback: 1 },
     '撼地者': { key: 'atk_scale_e', fallback: 1 },
     '陷阱師': { key: 'atk_scale', fallback: 1 },
-    '回環射手': { key: 'atk_scale', fallback: 1 },
+    '迴環射手': { key: 'atk_scale', fallback: 1 },
   },
   damage_scale: {
     '術戰者': { key: 'damage_scale', fallback: 1 },

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { findUnmappedBranches } from './branch-coverage.mjs';
 
 const UPSTREAM_REPOSITORY = 'Kengxxiao/ArknightsGameData';
 const UPSTREAM_DATA_PATH = 'zh_CN/gamedata/excel';
@@ -168,9 +169,12 @@ const buildReport = ({ commit, comparisons, localData, remoteData, missingBranch
   lines.push('', '## Validation', '');
   lines.push(
     missingBranches.length
-      ? `Unknown branches: ${missingBranches.map((id) => `\`${id}\``).join(', ')}`
-      : 'All playable character branches are mapped in `subProfessionId.json`.',
+      ? 'The following branches default to physical damage until their attack types are confirmed:'
+      : 'All playable character branches have explicit attack types.',
   );
+  for (const branch of missingBranches) {
+    lines.push(`- \`${branch.id}\` (${branch.name}): ${branch.members.join(', ')}`);
+  }
 
   return `${lines.join('\n')}\n`;
 };
@@ -191,16 +195,9 @@ const main = async () => {
     comparisons[file] = compareDictionaries(file, localData[file], remoteData[file]);
   }
 
-  const branchMappings = JSON.parse(
-    fs.readFileSync(path.join(DATA_DIRECTORY, 'subProfessionId.json'), 'utf8'),
+  const missingBranches = findUnmappedBranches(
+    remoteData['character_table.json'], remoteData['uniequip_table.json']
   );
-  const missingBranches = [
-    ...new Set(
-      getPlayableCharacters(remoteData['character_table.json'])
-        .map(([, character]) => character.subProfessionId)
-        .filter((branch) => branch && !branchMappings[branch]),
-    ),
-  ].sort();
 
   const report = buildReport({
     commit,
@@ -218,8 +215,8 @@ const main = async () => {
   if (shrinkingFiles.length) {
     throw new Error(`Upstream data unexpectedly shrank: ${shrinkingFiles.join(', ')}`);
   }
-  if (missingBranches.length) {
-    throw new Error(`Map new branches before syncing: ${missingBranches.join(', ')}`);
+  for (const branch of missingBranches) {
+    console.warn(`::warning::Unmapped branch ${branch.id} (${branch.name}); defaulting to physical damage.`);
   }
 
   if (!dryRun) {

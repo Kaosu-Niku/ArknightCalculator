@@ -1,6 +1,7 @@
 import UniequipCalculatorModel from './UniequipCalculator';
 import TalentsCalculatorModel from './TalentsCalculator';
 import ProgressionResolverModel from './ProgressionResolver';
+import SubProfessionResolverModel from './SubProfessionResolver';
 import { resolveFlatTalentBonuses } from './talentEffectRules';
 
 const memberNumericCache = new WeakMap();
@@ -26,10 +27,7 @@ const BasicCalculatorModel = {
     return professionJsonData[profession];
   },
 
-  memberSubProfessionId: (memberRow, subProfessionIdJsonData) => {
-    const subProfessionId = memberRow.subProfessionId;
-    return subProfessionIdJsonData[subProfessionId];
-  },
+  memberSubProfessionId: SubProfessionResolverModel.resolve,
 
   // 面板順序：等級基礎值 + 潛能 + 信賴 + 模組，最後套用天賦。
   memberNumeric: (type, memberRow, uniequipJsonData, battleEquipJsonData) => {

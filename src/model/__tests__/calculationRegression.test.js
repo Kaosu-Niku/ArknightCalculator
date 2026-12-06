@@ -2,12 +2,13 @@ import SkillCalculatorModel from '../SkillCalculator';
 import CalculatorDataBuilderModel from '../CalculatorDataBuilder';
 import BasicCalculatorModel from '../BasicCalculator';
 import HealingSkillCalculatorModel from '../HealingSkillCalculator';
+import SubProfessionResolverModel from '../SubProfessionResolver';
 
 const characterJsonData = require('../../../public/json/character_table.json');
 const skillJsonData = require('../../../public/json/skill_table.json');
-const subProfessionIdJsonData = require('../../../public/json/subProfessionId.json');
 const uniequipJsonData = require('../../../public/json/uniequip_table.json');
 const battleEquipJsonData = require('../../../public/json/battle_equip_table.json');
+const subProfessionIdJsonData = SubProfessionResolverModel.buildIndex(uniequipJsonData);
 
 const types = [
   '精零1級',

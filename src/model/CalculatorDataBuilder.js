@@ -3,10 +3,10 @@ import FilterModel from './Filter';
 import SkillCalculatorModel from './SkillCalculator';
 import UniequipCalculatorModel from './UniequipCalculator';
 import { expandSkillStateRows } from './skillStateRules';
+import SubProfessionResolverModel from './SubProfessionResolver';
 
 const jsonPaths = {
   professionJsonData: 'profession.json',
-  subProfessionIdJsonData: 'subProfessionId.json',
   characterJsonData: 'character_table.json',
   uniequipJsonData: 'uniequip_table.json',
   battleEquipJsonData: 'battle_equip_table.json',
@@ -33,7 +33,11 @@ const CalculatorDataBuilderModel = {
       })
     );
 
-    return Object.fromEntries(entries);
+    const data = Object.fromEntries(entries);
+    return {
+      ...data,
+      subProfessionIdJsonData: SubProfessionResolverModel.buildIndex(data.uniequipJsonData),
+    };
   },
 
   buildCharacterRows: ({ type, characterJsonData, checkRarity, uniequipJsonData }) => {
