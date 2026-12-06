@@ -117,10 +117,20 @@ src/model/__tests__/     公式與回歸測試
 分支名稱由本地 `uniequip_table.json` 的 `subProfDict` 取得，部署位置讀取本地
 `character_table.json`；網頁不會即時向 GitHub 取得這些資料。
 基礎傷害類型對照位於 `src/model/branchAttackTypes.json`，不解析職業或特性文案。
-未知分支一律預設為物理傷害，資料更新工作流仍會繼續執行，並在 PR 報告中列出待確認分支。
+未知分支一律預設為物理傷害，資料更新工作流仍會繼續執行，並在 Actions 執行報告中列出待確認分支。
 
 Pull 最新資料後可執行 `npm run data:branches`，查看缺少明確傷害類型對照的分支與幹員。
 `npm start` 也會先執行此檢查；確認類型後，將對照加入上述檔案即可。
+
+## 自動更新遊戲資料
+
+`update_game_data.yml` 維持每週二台灣時間凌晨 02:00 檢查，也可手動執行。
+下載並驗證資料後，必須通過測試與正式 build，才會將四份遊戲 JSON 自動提交至 `master`，
+接著明確觸發 Pages 部署，不再建立 PR 或等待人工合併。資料未變更時不會新增提交或觸發部署。
+
+若執行期間 `master` 已有其他新提交，更新會停止推送；重新執行即可依最新程式驗證資料。
+若倉庫的分支保護規則要求 PR，需調整規則允許自動更新寫入 `master`。
+若資料已提交但部署觸發失敗，可手動執行 `action_deploy.yml` 部署目前的 `master`。
 
 ## 聲明
 
