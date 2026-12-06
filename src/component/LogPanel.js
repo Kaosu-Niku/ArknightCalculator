@@ -326,7 +326,20 @@ function LogPanel() {
               <div className="report-block-heading">
                 <span>02</span><h3>{t('生效天賦參數')}</h3>
               </div>
-              <ValueRows values={activeVariant.talents} t={t} />
+              {activeVariant.skills.map(skill => (
+                <section className="report-section" key={skill.skillId}>
+                  <h4>{t(skill.skill.name, 'zh-CN')}</h4>
+                  {Object.keys(skill.memberTalent).length > 0 ? (
+                    <ValueRows values={skill.memberTalent} t={t} />
+                  ) : (
+                    <p>{t('無額外生效天賦參數')}</p>
+                  )}
+                </section>
+              ))}
+              <details>
+                <summary>{t('天賦來源參數')}</summary>
+                <ValueRows values={activeVariant.talents} t={t} />
+              </details>
             </section>
 
             <section className="report-block">

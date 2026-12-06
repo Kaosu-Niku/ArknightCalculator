@@ -16,6 +16,28 @@ const enemyData = {
 };
 
 describe('calculation report', () => {
+  test('effective talent parameters follow conditions while source values remain available', () => {
+    const create = candidates => CalculationReportModel.create({
+      memberName: '云迹',
+      type: '精一1級',
+      enemyData,
+      candidates,
+      calculatorData,
+    }).variants[0];
+    const disabled = create(false);
+    const enabled = create(true);
+
+    expect(disabled.talents.atk_scale).toBeCloseTo(1.07);
+    expect(enabled.talents).toEqual(disabled.talents);
+    expect(disabled.skills).toHaveLength(2);
+    for (let index = 0; index < disabled.skills.length; index++) {
+      expect(disabled.skills[index].memberTalent).not.toHaveProperty('atk_scale');
+      expect(enabled.skills[index].memberTalent.atk_scale).toBeCloseTo(1.07);
+      expect(enabled.skills[index].streams[0].details.attackScale.talent).toBeCloseTo(1.07);
+      expect(disabled.skills[index].streams[0].details.attackScale.talent).toBe(1);
+    }
+  });
+
   const report = CalculationReportModel.create({
     memberName: '维什戴尔',
     type: '精二滿級',
