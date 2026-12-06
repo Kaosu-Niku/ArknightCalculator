@@ -54,6 +54,39 @@ const report = (type, skillId, candidates = false) => {
 };
 
 describe('approved calculation baselines', () => {
+  test.each(['精一1級', '精二滿級'])(
+    'Xingling applies conditional attack and maximum travel scale once at %s',
+    type => {
+      const expectedTalent = type === '精一1級' ? 0.1 : 0.12;
+      for (const skillId of ['skchr_hdbell_1', 'skchr_hdbell_2']) {
+        const disabled = report(type, skillId, false);
+        const enabled = report(type, skillId, true);
+        expect(enabled.memberNumeric.atk).toBe(disabled.memberNumeric.atk);
+        expect(disabled.memberTalent.attack ?? 0).toBe(0);
+        expect(enabled.memberTalent.attack).toBeCloseTo(expectedTalent);
+        const main = enabled.streams.find(stream => stream.source === 'main');
+        const skillAttack = enabled.skillBlackboard.atk ?? 0;
+        const scale = skillId === 'skchr_hdbell_1'
+          ? enabled.skillBlackboard.atk_scale
+          : enabled.skillBlackboard['attack@max_atk_scale'];
+        expect(main.details.attackPower).toBeCloseTo(
+          enabled.memberNumeric.atk * (1 + skillAttack + expectedTalent) * scale
+        );
+        const isInstant = skillId === 'skchr_hdbell_1';
+        const expectedTotal = isInstant
+          ? main.damage
+          : main.damage * enabled.schedule.duration / enabled.schedule.attackInterval;
+        expect(disabled.formulaEffects.attackScale.value).toBe(isInstant ? scale : 1);
+        expect(enabled.formulaEffects.attackScale.value).toBeCloseTo(scale);
+        expect(enabled.schedule.attackInterval).toBeCloseTo(
+          enabled.memberNumeric.baseAttackTime - (isInstant ? 0 : 0.5)
+        );
+        expect(enabled.total).toBeCloseTo(expectedTotal);
+        expect(enabled.dps).toBeCloseTo(expectedTotal / enabled.schedule.duration);
+      }
+    }
+  );
+
   test('all elite-two skill metrics are finite with module conditions on and off', () => {
     const checkRarity = {
       TIER_1: true,

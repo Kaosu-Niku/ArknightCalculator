@@ -112,6 +112,9 @@ const skillEffectRuleFactories = {
   '孑-刺身拼盘': () => ({
     CHANGE_duration: 2,
   }),
+  '行铃-蔬菜大拼盘': ({ conditionalMultiplier }) => ({
+    atk_scale: conditionalMultiplier('attack@max_atk_scale'),
+  }),
   '蛇屠箱-壳状防御': () => ({
     CHANGE_attackType: '不攻擊',
   }),
@@ -733,6 +736,7 @@ const skillEffectRuleFactories = {
 const emptyEffects = Object.freeze({});
 const conditionalSkillEffects = new Set([
   '协律-震爆调谐',
+  '行铃-蔬菜大拼盘',
   '战车-倾泻弹药',
   '哈蒂娅-沙地战术改良',
   '吉星-欢迎您来！',

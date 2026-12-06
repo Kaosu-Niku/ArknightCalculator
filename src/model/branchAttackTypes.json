@@ -70,5 +70,7 @@
   "ringhealer": "治療",
   "chainhealer": "治療",
   "watchman": "治療",
-  "incantationmedic": "法術"
+  "incantationmedic": "法術",
+  "dispatcher": "物理",
+  "mechanizedrifleman": "物理"
 }

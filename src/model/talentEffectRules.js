@@ -68,6 +68,7 @@ const talentEffectRuleFactories = {
   '芳汀': activeRawEffect('atk_scale'),
   '骋风': () => ({}),
   '孑': activeRawEffect('atk_scale'),
+  '行铃': activeRawEffect('attack', 'atk'),
   '古米': expectedAttackScale,
   '云迹': ({ conditionEffectsEnabled, memberTalent }) => (
     conditionEffectsEnabled
@@ -247,6 +248,7 @@ export const talentExcludedAttributes = {
   '杜宾': new Set(['atk']),
   '芳汀': new Set(['atk_scale']),
   '孑': new Set(['atk_scale']),
+  '行铃': new Set(['atk']),
   '嘉维尔': new Set(['atk', 'def']),
   '泡泡': new Set(['atk']),
   '古米': new Set(['atk_scale']),
